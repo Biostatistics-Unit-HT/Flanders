@@ -41,9 +41,8 @@ workflow RUN_JOINT_FINEMAPPING {
 
     // Wait for all joint fine-mapping results and pass the actual RDS files.
     joint_results = JOINT_FINEMAP_BY_CHUNK.out.joint_finemapping_rds_chunk
-      .flatten()
       .collect()
-//      .map { files -> files.sort { a, b -> a.name <=> b.name } }
+      .map { files -> [files] }
 
     FINAL_RESULTS(merged_h5ad.combine(joint_results), params.coloc_id)
 }
